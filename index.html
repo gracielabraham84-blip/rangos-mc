@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Servidor de Rangos</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+.live {
+  color: red;
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.box {
+  background: #1e293b;
+  padding: 20px;
+  margin: 30px auto;
+  width: 320px;
+  border-radius: 12px;
+}
+
+.lista {
+  text-align: left;
+  margin: 20px auto;
+  width: 320px;
+  background: #020617;
+  padding: 15px;
+  border-radius: 10px;
+  white-space: pre-line;
+}
+
+.owner { color: gold; }
+.hytels { color: cyan; }
+.miembro { color: lightgreen; }
+.expulsado { color: red; }
+</style>
+</head>
+
+<body>
+
+<h1>🏰 SERVIDOR DE RANGOS 🏰</h1>
+
+<div class="box">
+  <h2 class="live">🔴 EN VIVO</h2>
+  <p>⏳ Próximo cambio de rangos:</p>
+  <h1 id="contador"></h1>
+</div>
+
+<div class="lista">
+<span class="owner">👑 OWNER</span>
+➤ PhoenixTH
+────────────────────────
+
+<span class="hytels">🛡️ HYTELS</span>
+➤ David Botasdekk
+────────────────────────
+
+<span class="miembro">👥 MIEMBROS</span>
+➤ Daniel
+➤ Rafael
+➤ Fermi
+➤ ANILIN 555
+➤ Sebastian 1.0
+➤ elsebas3600
+────────────────────────
+
+<span class="expulsado">⛔ EXPULSIÓN</span>
+➤ Tetotravel
+</div>
+
+<script>
+const DURACION = 5 * 24 * 60 * 60 * 1000;
+
+let inicio = localStorage.getItem("inicioTiempo");
+
+if (!inicio) {
+  inicio = new Date().getTime();
+  localStorage.setItem("inicioTiempo", inicio);
+}
+
+inicio = parseInt(inicio);
+
+function actualizarContador() {
+  const ahora = new Date().getTime();
+  let restante = DURACION - (ahora - inicio);
+
+  if (restante <= 0) {
+    inicio = ahora;
+    localStorage.setItem("inicioTiempo", inicio);
+    restante = DURACION;
+  }
+
+  const dias = Math.floor(restante / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((restante / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((restante / (1000 * 60)) % 60);
+  const segundos = Math.floor((restante / 1000) % 60);
+
+  document.getElementById("contador").innerText =
+    `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}
+
+setInterval(actualizarContador, 1000);
+</script>
+
+</body>
+</html>
